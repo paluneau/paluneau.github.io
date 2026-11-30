@@ -1,0 +1,88 @@
+<!DOCTYPE HTML>
+<!--
+	A small blog template developed by Philippe-André Luneau
+-->
+<html>
+	<head>
+		<title>Philippe-André Luneau's Blog</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+		<!--
+			Source - https://stackoverflow.com/a/70160293
+			Posted by Chris, modified by community. See post 'Timeline' for change history
+			Retrieved 2026-11-30, License - CC BY-SA 4.0
+		-->
+		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+		
+		<script>
+		function loadMarkdown(path) {
+			currentPost = path;
+			fetch(path)      // The path to the raw Markdown file
+				.then(response => response.blob())  // Unwrap to a blob...
+				.then(blob => blob.text())          // ...then to raw text...
+				.then(markdown => {                 // ...then pass the raw text into marked.parse
+				document.getElementById("content").innerHTML = marked.parse(markdown);
+				});
+			return false
+			}
+		</script>
+		
+		<script>
+			let currentPost = null;
+			window.onload = function() {
+				const params = new URLSearchParams(window.location.search);
+				const data = params.get('post');
+				loadMarkdown(data);
+			};
+		</script>
+
+		<script>
+			function displaySharelink(){
+				if (currentPost === null) {
+					alert("No post is currently loaded.");
+					return;
+				}
+				const url = new URL(window.location.href);
+				url.searchParams.delete('post');
+				let link = url.toString()+"?post="+currentPost;
+				navigator.clipboard.writeText(link);
+				alert("Share link copied to clipboard: "+link);
+			};
+		</script>
+
+	<body class="is-preload">
+		<div class="wrapper">
+			<div id="toc">
+				<ul class="nobullet">
+				<p>Blog posts</p>
+				<li>
+				<details>
+					<summary>2026</summary>
+						<ul class="nobullet">
+							<li>
+								<details>
+									<summary>December</summary>
+								<ul class="nobullet">
+									<li><a onClick="loadMarkdown('/posts/2026/December/test.md')">Test Post</a></li>
+								</ul>
+								</details>
+							</li>
+						</ul>
+				</details>
+				</li>
+				</ul>
+			<p><button onclick="displaySharelink()">Share Post</button></p>
+			</div>
+
+			<div class="vertical-line"></div>
+			<div>
+				<div id="content"> <p>Hello, World!</p> Feel free to explore my blog posts. If you wish to share your thoughts with me, you can reach out to me through the contact page.</div>
+			</div>
+		</div>
+
+
+	</body>
+</html>

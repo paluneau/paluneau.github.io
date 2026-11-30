@@ -96,7 +96,7 @@ input, select, textarea {
 	}
 
 	body {
-		background: #1b1f22;
+		background: #011e1b;
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -1717,4 +1717,15 @@ img.photobutton{
 img.photobutton:hover{
 	border: 2px solid #fff;
 	opacity: 100%;
+}
+
+.wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.vertical-line {
+  border-left: 2px solid rgb(255, 255, 255); /* Thickness, style, and color */
+  height: 500px;               /* Length of the line */
+  margin: 0 10px;                /* Optional spacing */
 }
