@@ -1719,13 +1719,29 @@ img.photobutton:hover{
 	opacity: 100%;
 }
 
+.sidebar {
+  position: relative;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  background-color: #1b1f22; /* Adjust the background color as needed */
+  border-right: 2px solid #ffffff; /* Optional: Add a border to the right */
+  padding: 1rem; /* Adjust padding as needed */
+}
+
 .wrapper {
   display: flex;
   width: 100%;
+  height: 100vh;
+  position: relative;
+  justify-content: left;
 }
 
 .vertical-line {
+  position: absolute;
+  height: 100vh;
   border-left: 2px solid rgb(255, 255, 255); /* Thickness, style, and color */
-  height: 500px;               /* Length of the line */
   margin: 0 10px;                /* Optional spacing */
+  left: 50%;
 }

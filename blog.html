@@ -18,14 +18,13 @@
 		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
 			onload="renderMathInElement(document.body);"></script>
 	</head>
+		<!-- Script that fetches the MD file and renders it -->
 		<!--
 			Source - https://stackoverflow.com/a/70160293
 			Posted by Chris, modified by community. See post 'Timeline' for change history
 			Retrieved 2026-11-30, License - CC BY-SA 4.0
 		-->
 		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-		
-		<!-- Script that fetches the MD file and renders it-->
 		<script>
 		function loadMarkdown(path) {
 			currentPost = path;
@@ -38,8 +37,8 @@
 			return false
 			}
 		</script>
-		
-		<!-- When the window loads, check if a post is queried in the URL-->
+
+		<!-- When the window loads, check if a post is queried in the URL -->
 		<script>
 			let currentPost = null;
 			window.onload = function() {
@@ -66,7 +65,7 @@
 
 	<body class="is-preload">
 		<div class="wrapper">
-			<div id="toc">
+			<div class="sidebar">
 				<ul class="nobullet">
 				<p><h3>Blog Posts</h3></p>
 				<li>
@@ -88,13 +87,13 @@
 			<p><button onclick="displaySharelink()">Share Post</button></p>
 			</div>
 
-			<div class="vertical-line"></div>
+			<!-- <div class="vertical-line"></div> -->
 			<div>
-				<div id="content"> <p><h3>Hello, World!</h3></p> Feel free to explore my blog posts. If you wish to share your thoughts with me, you can reach out to me through the contact page. <p>-- Philippe-André</p></div>
+				<div id="content" style="padding: 1rem;"> <p><h3>Hello, World!</h3></p> Feel free to explore my blog posts. If you wish to share your thoughts with me, you can reach out to me through the contact page. <p>-- Philippe-André</p></div>
 			</div>
 		</div>
 
-		<!-- Script for rendering math when the blog post is loaded -->
+		<!-- Script for rendering math with KaTeX when the blog post is loaded -->
 		<script>
 			let post = document.getElementById('content');
 			let observer = new MutationObserver(function(mutationsList, observer) {
