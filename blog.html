@@ -9,6 +9,14 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+		<!-- KaTeX -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+		<!-- The loading of KaTeX is deferred to speed up page rendering -->
+		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+		<!-- To automatically render math in text elements, include the auto-render extension: -->
+		<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
+			onload="renderMathInElement(document.body);"></script>
 	</head>
 		<!--
 			Source - https://stackoverflow.com/a/70160293
@@ -17,6 +25,7 @@
 		-->
 		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 		
+		<!-- Script that fetches the MD file and renders it-->
 		<script>
 		function loadMarkdown(path) {
 			currentPost = path;
@@ -30,6 +39,7 @@
 			}
 		</script>
 		
+		<!-- When the window loads, check if a post is queried in the URL-->
 		<script>
 			let currentPost = null;
 			window.onload = function() {
@@ -39,6 +49,7 @@
 			};
 		</script>
 
+		<!-- Script for displaying and copying the share link -->
 		<script>
 			function displaySharelink(){
 				if (currentPost === null) {
@@ -82,6 +93,20 @@
 				<div id="content"> <p><h3>Hello, World!</h3></p> Feel free to explore my blog posts. If you wish to share your thoughts with me, you can reach out to me through the contact page. <p>-- Philippe-André</p></div>
 			</div>
 		</div>
+
+		<!-- Script for rendering math when the blog post is loaded -->
+		<script>
+			let post = document.getElementById('content');
+			let observer = new MutationObserver(function(mutationsList, observer) {
+				renderMathInElement(document.body, {
+					delimiters: [
+						{left: "$$", right: "$$", display: true},
+						{left: "$", right: "$", display: false}
+					]
+				});
+			});
+			observer.observe(post, {childList: true});
+		</script>
 
 
 	</body>
