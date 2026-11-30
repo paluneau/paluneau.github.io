@@ -1725,9 +1725,9 @@ img.photobutton:hover{
   bottom: 0;
   left: 0;
   height: 100%;
-  background-color: #1b1f22; /* Adjust the background color as needed */
-  border-right: 2px solid #ffffff; /* Optional: Add a border to the right */
-  padding: 1rem; /* Adjust padding as needed */
+  background-color: #1b1f22;
+  border-right: 2px solid #ffffff;
+  padding: 1rem;
 }
 
 .wrapper {
@@ -1736,12 +1736,4 @@ img.photobutton:hover{
   height: 100vh;
   position: relative;
   justify-content: left;
-}
-
-.vertical-line {
-  position: absolute;
-  height: 100vh;
-  border-left: 2px solid rgb(255, 255, 255); /* Thickness, style, and color */
-  margin: 0 10px;                /* Optional spacing */
-  left: 50%;
 }
