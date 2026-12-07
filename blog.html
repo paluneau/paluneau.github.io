@@ -33,7 +33,7 @@
 
 		function loadMarkdown(path) {
 			if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(path)) {
-				currentPost = path;
+				currentPost = path.toLowerCase();
 				const fullPath = convertTitleToPath(path);
 				fetch(fullPath)      // The path to the raw Markdown file
 					.then(response => response.blob())  // Unwrap to a blob...
