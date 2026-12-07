@@ -1727,6 +1727,7 @@ img.photobutton:hover{
   height: 100%;
   background-color: #1b1f22;
   border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
   padding: 1rem;
 }
 
