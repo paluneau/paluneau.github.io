@@ -26,14 +26,22 @@
 		-->
 		<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 		<script>
+		function convertTitleToPath(name) {
+			// year-month-titleofpost -> /posts/year/month/titleofpost.md
+			return "/posts/" + name.replaceAll("-", "/").toLowerCase() + ".md";
+		}
+
 		function loadMarkdown(path) {
-			currentPost = path;
-			fetch(path)      // The path to the raw Markdown file
-				.then(response => response.blob())  // Unwrap to a blob...
-				.then(blob => blob.text())          // ...then to raw text...
-				.then(markdown => {                 // ...then pass the raw text into marked.parse
-				document.getElementById("content").innerHTML = marked.parse(markdown);
-				});
+			if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(path)) {
+				currentPost = path;
+				const fullPath = convertTitleToPath(path);
+				fetch(fullPath)      // The path to the raw Markdown file
+					.then(response => response.blob())  // Unwrap to a blob...
+					.then(blob => blob.text())          // ...then to raw text...
+					.then(markdown => {                 // ...then pass the raw text into marked.parse
+					document.getElementById("content").innerHTML = marked.parse(markdown);
+					});
+			}
 			return false
 			}
 		</script>
@@ -57,7 +65,7 @@
 				}
 				const url = new URL(window.location.href);
 				url.searchParams.delete('post');
-				let link = url.toString()+"?post="+currentPost;
+				let link = url.toString()+"?post=" + currentPost;
 				navigator.clipboard.writeText(link);
 				alert("Share link copied to clipboard: "+link);
 			};
@@ -76,7 +84,7 @@
 								<details>
 									<summary>December</summary>
 								<ul class="nobullet">
-									<li><a onClick="loadMarkdown('/posts/2026/December/test.md')">Test Post</a></li>
+									<li><a onClick="loadMarkdown('2026-December-Test')">Test Post</a></li>
 								</ul>
 								</details>
 							</li>
